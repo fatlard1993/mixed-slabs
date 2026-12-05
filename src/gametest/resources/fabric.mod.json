@@ -8,6 +8,7 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-client-gametest": [
+			"justfatlard.mixed_slabs.gametest.SmokeTest",
 			"justfatlard.mixed_slabs.gametest.Showcase",
 			"justfatlard.mixed_slabs.gametest.FloorsMix"
 		]
