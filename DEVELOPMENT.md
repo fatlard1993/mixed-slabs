@@ -62,12 +62,12 @@ culling and light occlusion all follow the real shape.
 
 ### States and models
 
-- The palette (`slab_palette.json`) has 242 entries: 147 slabs, 44 toppers (boards, torches,
+- The palette (`slab_palette.json`) has 250 entries: 155 slabs, 44 toppers (boards, torches,
   carpets) and 51 signal components (plates, buttons, lever, redstone torch, candles, plus lever-torch
-  and player-detector). The 147 slabs may be a bottom half under anything; the 26 floor boards may be
+  and player-detector). The 155 slabs may be a bottom half under anything; the 26 floor boards may be
   one only under a slab (`Main.stateFor` refuses every other topper or signal there, since what rests
-  on the lower half would float above a board). So 147 x 242 plus 26 x 147 is 39,396 combinations,
-  and 78,792 states since each block carries one more bit. `Main` logs the live numbers at startup.
+  on the lower half would float above a board). So 155 x 250 plus 26 x 155 is 42,780 combinations,
+  and 85,560 states since each block carries one more bit. `Main` logs the live numbers at startup.
 - The blockstates are **multipart**: each half's model is selected by its own property, so each file
   needs one case per thing per half (two for a signal component, on and off) rather than one per
   combination.
