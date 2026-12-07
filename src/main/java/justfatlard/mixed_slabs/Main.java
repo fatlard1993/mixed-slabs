@@ -28,7 +28,8 @@ import org.slf4j.LoggerFactory;
  *
  * <p>Four blocks, split by what is in the top half. A tag belongs to a block rather than a state,
  * so a mixed slab with dirt on top has to <em>be</em> a different block for the game to accept a
- * flower on it. They divide the top halves between them and share every bottom half.
+ * flower on it. They divide the top halves between them and share the slabs as bottom halves; the
+ * two with a slab on top also take a floor board there.
  *
  * <p>Three of the four carry {@code waterlogged}, because a fence post can be either half and a post
  * leaves most of its half empty; the fourth, the redstone one, carries {@code powered} instead.
