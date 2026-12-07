@@ -41,13 +41,16 @@ public final class SlabPalette {
 	private static final java.util.Set<Integer> DROWNS;
 	private static final List<Integer> SIGNALS;
 	private static final java.util.Set<Integer> PLAYER_ONLY;
+	private static final java.util.Set<Integer> FLOORS;
 	private static final List<Integer> BOTTOMS;
+	private static final List<Integer> UNDER_SLAB;
 	private static final List<Integer> ALL;
 
 	static {
 		List<String> names = new ArrayList<>();
 		java.util.Set<String> terrainIds = new java.util.HashSet<>();
 		java.util.Set<String> topperIds = new java.util.HashSet<>();
+		java.util.Set<String> floorIds = new java.util.HashSet<>();
 		java.util.Set<String> drownIds = new java.util.HashSet<>();
 		java.util.Set<String> signalIds = new java.util.HashSet<>();
 		java.util.Set<String> playerOnlyIds = new java.util.HashSet<>();
@@ -67,6 +70,11 @@ public final class SlabPalette {
 			if (json.has("toppers")) {
 				for (var element : json.getAsJsonArray("toppers")) {
 					topperIds.add(element.getAsString());
+				}
+			}
+			if (json.has("floors")) {
+				for (var element : json.getAsJsonArray("floors")) {
+					floorIds.add(element.getAsString());
 				}
 			}
 			if (json.has("signals")) {
@@ -107,6 +115,7 @@ public final class SlabPalette {
 		List<Integer> signals = new ArrayList<>();
 		java.util.Set<Integer> playerOnly = new java.util.HashSet<>();
 		List<Integer> bottoms = new ArrayList<>();
+		List<Integer> floors = new ArrayList<>();
 		List<Integer> all = new ArrayList<>();
 		for (int i = 0; i < names.size(); i++) {
 			all.add(i);
@@ -118,6 +127,7 @@ public final class SlabPalette {
 			}
 			if (topperIds.contains(id)) {
 				toppers.add(i);
+				if (floorIds.contains(id)) floors.add(i);
 				if (drownIds.contains(id)) drowns.add(i);
 				continue;
 			}
@@ -133,11 +143,21 @@ public final class SlabPalette {
 		SIGNALS = List.copyOf(signals);
 		PLAYER_ONLY = java.util.Set.copyOf(playerOnly);
 		BOTTOMS = List.copyOf(bottoms);
+		List<Integer> underSlab = new ArrayList<>(bottoms);
+		underSlab.addAll(floors);
+		UNDER_SLAB = List.copyOf(underSlab);
+		FLOORS = java.util.Set.copyOf(floors);
 		ALL = List.copyOf(all);
 	}
 
-	/** Indices that may fill a lower half. A floor board may not: nothing would rest on it. */
+	/** Indices that may fill a lower half under anything: the slabs. */
 	public static List<Integer> bottomIndices() { return BOTTOMS; }
+
+	/** Indices that may fill a lower half under a slab: the slabs, and the floor boards. */
+	public static List<Integer> underSlabIndices() { return UNDER_SLAB; }
+
+	/** Whether this topper is a floor board, which may also lie under a slab. */
+	public static boolean isFloor(int index) { return FLOORS.contains(index); }
 
 	/** Indices that rest on the lower half rather than filling the upper one. */
 	public static List<Integer> topperIndices() { return TOPPERS; }

@@ -97,10 +97,10 @@ public class MixedSlabBlock extends Block implements net.minecraft.world.level.b
 	/** Whether the top half is a redstone component rather than a material. */
 	private final boolean signal;
 
-	public static MixedSlabBlock create(Properties properties, List<Integer> topHalves,
+	public static MixedSlabBlock create(Properties properties, List<Integer> bottomHalves, List<Integer> topHalves,
 			boolean snapTop, boolean waterloggable, boolean signal) {
 		SlabHalfProperty[] pair = {
-			SlabHalfProperty.create("bottom_slab", SlabPalette.bottomIndices()),
+			SlabHalfProperty.create("bottom_slab", bottomHalves),
 			SlabHalfProperty.create("top_slab", topHalves),
 		};
 
