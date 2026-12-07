@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Mason", "disguise": "minecraft:villager" },
     "name": "Mixed Slabs",
     "icon": "minecraft:oak_slab",
     "about": [
