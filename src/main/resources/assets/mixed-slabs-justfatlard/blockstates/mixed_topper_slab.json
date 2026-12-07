@@ -930,6 +930,22 @@
     },
     {
       "when": {
+        "bottom_slab": "cinnabar_brick_wall_post_slab"
+      },
+      "apply": {
+        "model": "fence-posts:block/cinnabar_brick_wall_post_slab_bottom"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "cinnabar_wall_post_slab"
+      },
+      "apply": {
+        "model": "fence-posts:block/cinnabar_wall_post_slab_bottom"
+      }
+    },
+    {
+      "when": {
         "bottom_slab": "cobbled_deepslate_wall_post_slab"
       },
       "apply": {
@@ -1090,6 +1106,14 @@
     },
     {
       "when": {
+        "bottom_slab": "polished_cinnabar_wall_post_slab"
+      },
+      "apply": {
+        "model": "fence-posts:block/polished_cinnabar_wall_post_slab_bottom"
+      }
+    },
+    {
+      "when": {
         "bottom_slab": "polished_deepslate_wall_post_slab"
       },
       "apply": {
@@ -1098,10 +1122,26 @@
     },
     {
       "when": {
+        "bottom_slab": "polished_sulfur_wall_post_slab"
+      },
+      "apply": {
+        "model": "fence-posts:block/polished_sulfur_wall_post_slab_bottom"
+      }
+    },
+    {
+      "when": {
         "bottom_slab": "polished_tuff_wall_post_slab"
       },
       "apply": {
         "model": "fence-posts:block/polished_tuff_wall_post_slab_bottom"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "poplar_fence_post_slab"
+      },
+      "apply": {
+        "model": "fence-posts:block/poplar_fence_post_slab_bottom"
       }
     },
     {
@@ -1130,6 +1170,14 @@
     },
     {
       "when": {
+        "bottom_slab": "resin_brick_wall_post_slab"
+      },
+      "apply": {
+        "model": "fence-posts:block/resin_brick_wall_post_slab_bottom"
+      }
+    },
+    {
+      "when": {
         "bottom_slab": "sandstone_wall_post_slab"
       },
       "apply": {
@@ -1150,6 +1198,22 @@
       },
       "apply": {
         "model": "fence-posts:block/stone_brick_wall_post_slab_bottom"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "sulfur_brick_wall_post_slab"
+      },
+      "apply": {
+        "model": "fence-posts:block/sulfur_brick_wall_post_slab_bottom"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "sulfur_wall_post_slab"
+      },
+      "apply": {
+        "model": "fence-posts:block/sulfur_wall_post_slab_bottom"
       }
     },
     {
