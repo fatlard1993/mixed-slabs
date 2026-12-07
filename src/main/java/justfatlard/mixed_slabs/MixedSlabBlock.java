@@ -39,7 +39,8 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
  * cannot be said about some states of one block; and neither can a property, so only the redstone
  * variant carries {@code powered}, and it alone goes without {@code waterlogged}, since nothing it
  * holds survives being submerged. Splitting on the surface says each of those things about all the
- * states of one block. They share every possible bottom half and divide the top halves between them.
+ * states of one block. They divide the top halves between them and share the slabs as bottom halves;
+ * the two with a slab on top also take a floor board there.
  *
  * <p>Everything the block does defers to whichever half is being asked about. The governing idea is
  * that <b>a mixed slab is a full-height block whose surface material is its top half</b>: questions
@@ -97,10 +98,10 @@ public class MixedSlabBlock extends Block implements net.minecraft.world.level.b
 	/** Whether the top half is a redstone component rather than a material. */
 	private final boolean signal;
 
-	public static MixedSlabBlock create(Properties properties, List<Integer> topHalves,
+	public static MixedSlabBlock create(Properties properties, List<Integer> bottomHalves, List<Integer> topHalves,
 			boolean snapTop, boolean waterloggable, boolean signal) {
 		SlabHalfProperty[] pair = {
-			SlabHalfProperty.create("bottom_slab", SlabPalette.bottomIndices()),
+			SlabHalfProperty.create("bottom_slab", bottomHalves),
 			SlabHalfProperty.create("top_slab", topHalves),
 		};
 

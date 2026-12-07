@@ -25,7 +25,8 @@ Three kinds of thing can be half of a mixed slab:
   dirt     slabs that make a plantable surface. Top half only, in their own block, because a
            tag belongs to a block and not to a state.
   toppers  rest ON the lower half rather than filling the upper: a floor board, a torch, a
-           carpet. Top half only, drawn with a snapped model, in their own block.
+           carpet. Top half, drawn with a snapped model, in their own block. A floor board
+           may also be the lower half under a slab, drawn with its own model.
 
 Usage: python3 generate_assets.py [path/to/minecraft-merged-deobf-<version>.jar]
 """
@@ -328,6 +329,7 @@ def main():
     models = {}            # block id -> (bottom-half model, top-half model)
     dirt = set()
     toppers = []
+    floors = []            # toppers that may also lie under a slab
     signals = []
 
     for slab in sorted(set(expand_tag(jar, "slabs"))):
@@ -346,9 +348,12 @@ def main():
         namespace = next(iter(found)).split(":", 1)[0]
         if namespace in TOPPER_NAMESPACES:
             # A mod's topper ships its own snapped model; only its name is needed here.
+            # The board's own model is its lower half: lying on the ground is what a floor is.
             for block in found:
-                models[block] = (None, f"{namespace}:block/{block.split(':', 1)[1]}_snapped")
+                path = block.split(':', 1)[1]
+                models[block] = (f"{namespace}:block/{path}", f"{namespace}:block/{path}_snapped")
             toppers += sorted(found)
+            floors += sorted(found)
             print(f"  + {len(found)} toppers from {resources.parts[-4]}")
         else:
             models.update(found)
@@ -427,25 +432,27 @@ def main():
         "slabs": palette,
         "terrain": terrain,
         "toppers": toppers,
+        "floors": floors,
         "signals": signals,
         "drowns": sorted(DROWNS & topper_set),
         "player_only": sorted(PLAYER_ONLY & set(signals)),
     }, indent=2) + "\n")
 
-    # Bottom cases are shared by all three blocks; only a slab may fill a lower half, because
-    # nothing would be resting on a topper.
-    bottom_cases = [{"when": {"bottom_slab": b.split(":", 1)[1]},
-                     "apply": {"model": models[b][0]}} for b in slabs]
+    # A slab may fill the lower half under anything. A floor board may too, but only under a
+    # slab: anything resting on the lower half would float above a board.
+    def bottom_cases(bottoms):
+        return [{"when": {"bottom_slab": b.split(":", 1)[1]},
+                 "apply": {"model": models[b][0]}} for b in bottoms]
 
     (ASSETS / "blockstates").mkdir(parents=True, exist_ok=True)
     total = 0
     # Every block carries "waterlogged": a fence post can be either half and leaves most of its
     # half empty, so the property has to exist on all of them for any of them to hold water.
-    for name, tops in (("mixed_slab", ordinary),
-                       ("mixed_dirt_slab", terrain),
-                       ("mixed_topper_slab", toppers),
-                       ("mixed_signal_slab", signals)):
-        cases = list(bottom_cases)
+    for name, bottoms, tops in (("mixed_slab", slabs + floors, ordinary),
+                                ("mixed_dirt_slab", slabs + floors, terrain),
+                                ("mixed_topper_slab", slabs, toppers),
+                                ("mixed_signal_slab", slabs, signals)):
+        cases = bottom_cases(bottoms)
         for t in tops:
             path = t.split(":", 1)[1]
             top = models[t][1]
@@ -460,9 +467,9 @@ def main():
         (ASSETS / "blockstates" / f"{name}.json").write_text(
             json.dumps({"multipart": cases}, indent=2) + "\n")
 
-        states = len(slabs) * len(tops) * 2
+        states = len(bottoms) * len(tops) * 2
         total += states
-        print(f"  {name}: {len(slabs)} x {len(tops)} = {states} states, {len(cases)} cases")
+        print(f"  {name}: {len(bottoms)} x {len(tops)} = {states} states, {len(cases)} cases")
 
     print(f"  {len(slabs)} slabs ({len(terrain)} dirt) + {len(toppers)} toppers "
           f"+ {len(signals)} redstone -> {total} states in total")
