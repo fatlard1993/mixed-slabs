@@ -45,6 +45,12 @@ public final class FloorsMix implements FabricClientGameTest {
 				throw new AssertionError("a board will not lie under a slab");
 			}
 
+			// Nothing rests on a board, since it would float above it at the halfway line.
+			int torchAt = SlabPalette.indexOf(block("minecraft:torch"));
+			if (torchAt >= 0 && Main.stateFor(floorAt, torchAt) != null) {
+				throw new AssertionError("a torch was allowed to rest on a board");
+			}
+
 			// And a carpet is still refused the floor, because the reason for that rule is real
 			// everywhere except the boards.
 			if (carpetAt >= 0 && Main.stateFor(carpetAt, slabAt) != null) {

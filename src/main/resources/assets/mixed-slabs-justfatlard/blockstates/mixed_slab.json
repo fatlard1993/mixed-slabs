@@ -1178,6 +1178,214 @@
     },
     {
       "when": {
+        "bottom_slab": "acacia_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/acacia_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "acacia_log_top_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/acacia_log_top_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "bamboo_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/bamboo_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "bamboo_mosaic_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/bamboo_mosaic_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "birch_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/birch_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "birch_log_top_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/birch_log_top_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "cherry_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/cherry_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "cherry_log_top_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/cherry_log_top_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "crimson_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/crimson_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "crimson_stem_top_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/crimson_stem_top_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "dark_oak_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/dark_oak_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "dark_oak_log_top_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/dark_oak_log_top_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "jungle_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/jungle_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "jungle_log_top_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/jungle_log_top_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "mangrove_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/mangrove_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "mangrove_log_top_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/mangrove_log_top_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "oak_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/oak_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "oak_log_top_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/oak_log_top_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "pale_oak_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/pale_oak_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "pale_oak_log_top_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/pale_oak_log_top_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "poplar_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/poplar_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "poplar_log_top_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/poplar_log_top_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "spruce_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/spruce_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "spruce_log_top_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/spruce_log_top_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "warped_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/warped_floor"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "warped_stem_top_floor"
+      },
+      "apply": {
+        "model": "wood-floor-justfatlard:block/warped_stem_top_floor"
+      }
+    },
+    {
+      "when": {
         "top_slab": "acacia_slab"
       },
       "apply": {

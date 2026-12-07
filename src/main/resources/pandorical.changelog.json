@@ -4,6 +4,7 @@
   ],
   "versions": {
     "1.0.11": [
+      "A slab placed onto a wood floor board shares its block instead of taking the one above.",
       "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
     ],
     "1.0.10": [

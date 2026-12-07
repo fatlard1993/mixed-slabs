@@ -28,7 +28,8 @@ import org.slf4j.LoggerFactory;
  *
  * <p>Four blocks, split by what is in the top half. A tag belongs to a block rather than a state,
  * so a mixed slab with dirt on top has to <em>be</em> a different block for the game to accept a
- * flower on it. They divide the top halves between them and share every bottom half.
+ * flower on it. They divide the top halves between them and share the slabs as bottom halves; the
+ * two with a slab on top also take a floor board there.
  *
  * <p>Three of the four carry {@code waterlogged}, because a fence post can be either half and a post
  * leaves most of its half empty; the fourth, the redstone one, carries {@code powered} instead.
@@ -135,10 +136,10 @@ public class Main implements ModInitializer {
 	}
 
 	public static final MixedSlabBlock MIXED_SLAB =
-		MixedSlabBlock.create(properties(ORDINARY_NAME, HARDNESS), SlabPalette.ordinaryIndices(), false, true, false);
+		MixedSlabBlock.create(properties(ORDINARY_NAME, HARDNESS), SlabPalette.underSlabIndices(), SlabPalette.ordinaryIndices(), false, true, false);
 
 	public static final MixedSlabBlock MIXED_DIRT_SLAB =
-		MixedSlabBlock.create(properties(DIRT_NAME, TERRAIN_HARDNESS), SlabPalette.terrainIndices(), false, true, false);
+		MixedSlabBlock.create(properties(DIRT_NAME, TERRAIN_HARDNESS), SlabPalette.underSlabIndices(), SlabPalette.terrainIndices(), false, true, false);
 
 	/**
 	 * Something resting on a slab rather than filling the half above it: a floor board, a torch,
@@ -150,7 +151,7 @@ public class Main implements ModInitializer {
 	 * and leaves the rest of the block to hold water.
 	 */
 	public static final MixedSlabBlock MIXED_TOPPER_SLAB =
-		MixedSlabBlock.create(properties(TOPPER_NAME, HARDNESS), SlabPalette.topperIndices(), true, true, false);
+		MixedSlabBlock.create(properties(TOPPER_NAME, HARDNESS), SlabPalette.bottomIndices(), SlabPalette.topperIndices(), true, true, false);
 
 	/**
 	 * A redstone component riding on a slab.
@@ -161,7 +162,7 @@ public class Main implements ModInitializer {
 	 * {@link MixedSignal}.
 	 */
 	public static final MixedSlabBlock MIXED_SIGNAL_SLAB =
-		MixedSlabBlock.create(properties(SIGNAL_NAME, HARDNESS), SlabPalette.signalIndices(), true, false, true);
+		MixedSlabBlock.create(properties(SIGNAL_NAME, HARDNESS), SlabPalette.bottomIndices(), SlabPalette.signalIndices(), true, false, true);
 
 	/**
 	 * The state for a pair of palette indices, from whichever of the four blocks holds it.
@@ -171,9 +172,11 @@ public class Main implements ModInitializer {
 	 */
 	public static BlockState stateFor(int bottom, int top) {
 		if (bottom < 0 || top < 0) return null;
-		// A topper is never a lower half; nothing would be resting on it.
-		if (SlabPalette.topperIndices().contains(bottom)) return null;
 		if (SlabPalette.signalIndices().contains(bottom)) return null;
+		// A topper is a lower half only when it is a floor board with a slab over it: anything
+		// resting on the lower half would float above a board.
+		boolean slabOnTop = SlabPalette.ordinaryIndices().contains(top) || SlabPalette.isTerrain(top);
+		if (SlabPalette.topperIndices().contains(bottom) && !(SlabPalette.isFloor(bottom) && slabOnTop)) return null;
 
 		MixedSlabBlock block = SlabPalette.signalIndices().contains(top) ? MIXED_SIGNAL_SLAB
 			: SlabPalette.topperIndices().contains(top) ? MIXED_TOPPER_SLAB
@@ -220,15 +223,17 @@ public class Main implements ModInitializer {
 		}
 
 		int bottoms = SlabPalette.bottomIndices().size();
-		int tops = SlabPalette.ordinaryIndices().size() + SlabPalette.terrainIndices().size()
-			+ SlabPalette.topperIndices().size() + SlabPalette.signalIndices().size();
+		int floors = SlabPalette.underSlabIndices().size() - bottoms;
+		int slabTops = SlabPalette.ordinaryIndices().size() + SlabPalette.terrainIndices().size();
+		int combinations = bottoms * (slabTops + SlabPalette.topperIndices().size() + SlabPalette.signalIndices().size())
+			+ floors * slabTops;
 
 		// Every block carries a second bit - waterlogged on three of them, powered on the fourth -
 		// so the state count is twice the combinations across the board.
-		LOGGER.info("Mixed Slabs loaded - {} slabs ({} dirt) + {} toppers + {} redstone, "
+		LOGGER.info("Mixed Slabs loaded - {} slabs ({} dirt) + {} toppers ({} of them boards) + {} redstone, "
 				+ "{} combinations, {} states",
-			bottoms, SlabPalette.terrainIndices().size(), SlabPalette.topperIndices().size(),
-			SlabPalette.signalIndices().size(), bottoms * tops, bottoms * tops * 2);
+			bottoms, SlabPalette.terrainIndices().size(), SlabPalette.topperIndices().size(), floors,
+			SlabPalette.signalIndices().size(), combinations, combinations * 2);
 	}
 
 	private static void register(String name, float hardness, MixedSlabBlock block) {

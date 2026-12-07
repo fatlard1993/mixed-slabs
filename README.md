@@ -22,7 +22,7 @@ Any vanilla slab mixes, and so do the terrain slabs from [dirt-slab](https://git
 
 ## Resting on a slab
 
-Torches, soul torches, carpets and the floor boards from [wood-floor](https://github.com/fatlard1993/wood-floor) can be placed on a slab and share its block instead of taking the one above. They only ever go on top: a slab placed onto a floor board takes the space above it, as it would without this mod. A torch on a slab gives off a torch's light. Water can fill what a board or a carpet leaves empty; a torch on a slab is never waterlogged.
+Torches, soul torches, carpets and the floor boards from [wood-floor](https://github.com/fatlard1993/wood-floor) can be placed on a slab and share its block instead of taking the one above. A floor board can go under a slab too: a slab placed onto a board shares its block, with the gap between them. A torch on a slab gives off a torch's light. Water can fill what a board or a carpet leaves empty; a torch on a slab is never waterlogged.
 
 Hitting what stands on a slab (anything in this section or the next) knocks just that off, at its own speed, and leaves the slab. Aim at the top half to do it. It drops as it would anywhere else.
 
