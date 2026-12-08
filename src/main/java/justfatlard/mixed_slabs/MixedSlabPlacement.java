@@ -85,9 +85,9 @@ public final class MixedSlabPlacement {
 
 		serverLevel.setBlockAndUpdate(pos, mixed);
 
-		var sound = mixed.getSoundType();
-		level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS,
-			(sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
+		var sound = mixed.getSounds(level);
+		sound.placeSound().ifPresent(place -> level.playSound(null, pos, place.value(), SoundSource.BLOCKS,
+			(sound.volume() + 1.0F) / 2.0F, sound.pitch() * 0.8F));
 
 		if (!player.isCreative()) held.shrink(1);
 
