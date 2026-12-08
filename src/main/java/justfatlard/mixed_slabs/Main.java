@@ -12,13 +12,13 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 /**
  * Slabs of any two kinds sharing one block.
  *
@@ -130,7 +130,7 @@ public class Main implements ModInitializer {
 	private static BlockBehaviour.Properties properties(String name, float hardness) {
 		return BlockBehaviour.Properties.of()
 			.strength(hardness, 6.0F)
-			.sound(SoundType.STONE)
+			.sound(BlockSoundSets.STONE)
 			.lightLevel(Main::lightOf)
 			.setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, name)));
 	}

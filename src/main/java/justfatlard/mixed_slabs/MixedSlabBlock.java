@@ -12,7 +12,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.EmptyBlockGetter;
@@ -24,6 +23,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
+import java.util.Optional;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 /**
  * One block holding two different slabs.
  *
@@ -243,7 +245,7 @@ public class MixedSlabBlock extends Block implements net.minecraft.world.level.b
 	@Override
 	public net.minecraft.world.level.material.FluidState getFluidState(BlockState state) {
 		if (waterloggable && state.getValue(WATERLOGGED)) {
-			return net.minecraft.world.level.material.Fluids.WATER.getSource(false);
+			return net.minecraft.world.level.material.Fluids.WATER.getSource();
 		}
 		return super.getFluidState(state);
 	}
@@ -387,8 +389,8 @@ public class MixedSlabBlock extends Block implements net.minecraft.world.level.b
 
 	/** Footsteps and breaking sound come from the half you are standing on. */
 	@Override
-	protected SoundType getSoundType(BlockState state) {
-		return halfState(state, top).getSoundType();
+	protected Optional<ResourceKey<BlockSoundSet>> getSounds(BlockState state) {
+		return halfState(state, top).getSounds();
 	}
 
 	/**
