@@ -106,6 +106,14 @@
     },
     {
       "when": {
+        "bottom_slab": "calcite_slab"
+      },
+      "apply": {
+        "model": "minecraft:block/calcite_slab"
+      }
+    },
+    {
+      "when": {
         "bottom_slab": "cherry_slab"
       },
       "apply": {
@@ -434,6 +442,14 @@
     },
     {
       "when": {
+        "bottom_slab": "packed_ice_brick_slab"
+      },
+      "apply": {
+        "model": "minecraft:block/packed_ice_brick_slab"
+      }
+    },
+    {
+      "when": {
         "bottom_slab": "pale_oak_slab"
       },
       "apply": {
@@ -486,6 +502,22 @@
       },
       "apply": {
         "model": "minecraft:block/polished_blackstone_slab"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "polished_calcite_brick_slab"
+      },
+      "apply": {
+        "model": "minecraft:block/polished_calcite_brick_slab"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "polished_calcite_slab"
+      },
+      "apply": {
+        "model": "minecraft:block/polished_calcite_slab"
       }
     },
     {
@@ -670,6 +702,14 @@
       },
       "apply": {
         "model": "minecraft:block/smooth_stone_slab"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "snow_brick_slab"
+      },
+      "apply": {
+        "model": "minecraft:block/snow_brick_slab"
       }
     },
     {
@@ -922,6 +962,14 @@
     },
     {
       "when": {
+        "bottom_slab": "calcite_wall_post_slab"
+      },
+      "apply": {
+        "model": "fence-posts:block/calcite_wall_post_slab_bottom"
+      }
+    },
+    {
+      "when": {
         "bottom_slab": "cherry_fence_post_slab"
       },
       "apply": {
@@ -1082,6 +1130,14 @@
     },
     {
       "when": {
+        "bottom_slab": "packed_ice_brick_wall_post_slab"
+      },
+      "apply": {
+        "model": "fence-posts:block/packed_ice_brick_wall_post_slab_bottom"
+      }
+    },
+    {
+      "when": {
         "bottom_slab": "pale_oak_fence_post_slab"
       },
       "apply": {
@@ -1102,6 +1158,22 @@
       },
       "apply": {
         "model": "fence-posts:block/polished_blackstone_wall_post_slab_bottom"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "polished_calcite_brick_wall_post_slab"
+      },
+      "apply": {
+        "model": "fence-posts:block/polished_calcite_brick_wall_post_slab_bottom"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "polished_calcite_wall_post_slab"
+      },
+      "apply": {
+        "model": "fence-posts:block/polished_calcite_wall_post_slab_bottom"
       }
     },
     {
@@ -1182,6 +1254,14 @@
       },
       "apply": {
         "model": "fence-posts:block/sandstone_wall_post_slab_bottom"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "snow_brick_wall_post_slab"
+      },
+      "apply": {
+        "model": "fence-posts:block/snow_brick_wall_post_slab_bottom"
       }
     },
     {
@@ -1554,6 +1634,14 @@
     },
     {
       "when": {
+        "top_slab": "calcite_slab"
+      },
+      "apply": {
+        "model": "minecraft:block/calcite_slab_top"
+      }
+    },
+    {
+      "when": {
         "top_slab": "cherry_slab"
       },
       "apply": {
@@ -1882,6 +1970,14 @@
     },
     {
       "when": {
+        "top_slab": "packed_ice_brick_slab"
+      },
+      "apply": {
+        "model": "minecraft:block/packed_ice_brick_slab_top"
+      }
+    },
+    {
+      "when": {
         "top_slab": "pale_oak_slab"
       },
       "apply": {
@@ -1934,6 +2030,22 @@
       },
       "apply": {
         "model": "minecraft:block/polished_blackstone_slab_top"
+      }
+    },
+    {
+      "when": {
+        "top_slab": "polished_calcite_brick_slab"
+      },
+      "apply": {
+        "model": "minecraft:block/polished_calcite_brick_slab_top"
+      }
+    },
+    {
+      "when": {
+        "top_slab": "polished_calcite_slab"
+      },
+      "apply": {
+        "model": "minecraft:block/polished_calcite_slab_top"
       }
     },
     {
@@ -2122,6 +2234,14 @@
     },
     {
       "when": {
+        "top_slab": "snow_brick_slab"
+      },
+      "apply": {
+        "model": "minecraft:block/snow_brick_slab_top"
+      }
+    },
+    {
+      "when": {
         "top_slab": "spruce_slab"
       },
       "apply": {
@@ -2306,6 +2426,14 @@
     },
     {
       "when": {
+        "top_slab": "calcite_wall_post_slab"
+      },
+      "apply": {
+        "model": "fence-posts:block/calcite_wall_post_slab_top"
+      }
+    },
+    {
+      "when": {
         "top_slab": "cherry_fence_post_slab"
       },
       "apply": {
@@ -2466,6 +2594,14 @@
     },
     {
       "when": {
+        "top_slab": "packed_ice_brick_wall_post_slab"
+      },
+      "apply": {
+        "model": "fence-posts:block/packed_ice_brick_wall_post_slab_top"
+      }
+    },
+    {
+      "when": {
         "top_slab": "pale_oak_fence_post_slab"
       },
       "apply": {
@@ -2486,6 +2622,22 @@
       },
       "apply": {
         "model": "fence-posts:block/polished_blackstone_wall_post_slab_top"
+      }
+    },
+    {
+      "when": {
+        "top_slab": "polished_calcite_brick_wall_post_slab"
+      },
+      "apply": {
+        "model": "fence-posts:block/polished_calcite_brick_wall_post_slab_top"
+      }
+    },
+    {
+      "when": {
+        "top_slab": "polished_calcite_wall_post_slab"
+      },
+      "apply": {
+        "model": "fence-posts:block/polished_calcite_wall_post_slab_top"
       }
     },
     {
@@ -2566,6 +2718,14 @@
       },
       "apply": {
         "model": "fence-posts:block/sandstone_wall_post_slab_top"
+      }
+    },
+    {
+      "when": {
+        "top_slab": "snow_brick_wall_post_slab"
+      },
+      "apply": {
+        "model": "fence-posts:block/snow_brick_wall_post_slab_top"
       }
     },
     {
