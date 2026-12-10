@@ -241,7 +241,8 @@ public class Main implements ModInitializer {
 
 		// Stone as the stand-in: the client half needs a full solid cube with the same two state
 		// properties, and every visible difference comes from the models the blockstate picks.
-		// Stone for its sound and feel, but not for how it breaks. Both of stone's mining
+		// Not for its sound: Pandorical sends each state's real sound, the top half's, and the
+		// stand-in plays that. Nor for how it breaks. Both of stone's mining
 		// properties are wrong here: it is softer than these are, and it wants a pickaxe where
 		// these deliberately want nothing (see properties(), which leaves the flag off so each
 		// half can be asked about its own tool). Breaking is predicted on the client, so leaving
