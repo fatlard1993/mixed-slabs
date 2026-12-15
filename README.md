@@ -28,7 +28,7 @@ Hitting what stands on a slab (anything in this section or the next) knocks just
 
 ## Redstone on a step
 
-Pressure plates, buttons, levers and redstone torches sit on a slab and share its block. They work: a plate you stand on, a lever you flip, a button that springs back (a wooden one after 30 ticks, a stone one after 20), a torch that turns off when the block it stands on is powered. A lever or button on a slab always lies flat, with no facing.
+Pressure plates, buttons, levers and redstone torches sit on a slab and share its block. They work: a plate you stand on, a lever you flip, a button that springs back (a wooden one after a second and a half, a stone one after a second), a torch that turns off when the block it stands on is powered. A lever or button on a slab always lies flat, with no facing.
 
 With [lever-torch](https://github.com/fatlard1993/lever-torch) and [player-detector](https://github.com/fatlard1993/player-detector) installed, a lever torch and a player detector go on a slab the same way, and the detector still notices only players.
 
@@ -49,14 +49,16 @@ Repeaters, comparators, weighted pressure plates and redstone dust cannot go on 
 - **Farmland cannot be mixed.**
 - **Sneaking with a shovel does not halve one.** It is a full block; there is no half to take.
 
-## Pandorical
+## For server owners
+
+### Pandorical
 
 Mixed Slabs goes on the server only, and **Pandorical is required there and on every player's client**: the mixed slabs are new blocks, and a client without Pandorical has no entry for them. Pandorical also tints a grass half with the biome's grass colour.
 
-## Development
+### Development
 
 Installing and the art pipeline are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).
