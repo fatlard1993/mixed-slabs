@@ -23,7 +23,7 @@
       "A mixed slab finds its shape by a straight lookup instead of a boxed map key every time something asks."
     ],
     "1.0.8": [
-      "A demo to play in PvP Dimensions' onboarding."
+      "A short demo to play, from Play demo on its page in the mod menu."
     ],
     "1.0.7": [
       "A pressure plate, button, lever or candle put onto a slab now settles onto it instead of doing nothing."
