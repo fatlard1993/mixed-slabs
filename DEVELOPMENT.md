@@ -100,6 +100,11 @@ so nothing has to depend on this mod:
 - `withTopHalf(state, block)`: resurfacing, for grass creeping on or a shovel making a path. May hand
   back a state of a different one of the four blocks, since which one holds a combination depends on
   its top.
+- `topperKind(block)`, `carried(block, on)`, `use(...)`, `tick(...)`, `pressure(...)`: a topper
+  carried by another mod's half slab, which keeps the topper's block and its one bit and writes the
+  bit back through the `Consumer<Boolean>` it passes. The same code as the mixed slab's own
+  (`MixedSignal`), so a lever on a miniature is the lever on a mixed slab.
 
 Callers so far: conductive-copper (`integration/MixedSlabIntegration.java`, one copper half is
-enough to conduct) and dirt-slab (`integration/MixedSlabIntegration.java`, grass spread, path, hoe).
+enough to conduct), dirt-slab (`integration/MixedSlabIntegration.java`, grass spread, path, hoe)
+and minicraft (`Toppers.java`, toppers standing on a miniature slab).

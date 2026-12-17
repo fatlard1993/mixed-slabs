@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
+import java.util.function.Consumer;
 
 /**
  * Redstone components riding on a slab.
@@ -39,6 +40,11 @@ import net.minecraft.world.phys.AABB;
  * a slab and has exactly one bit that matters - whether it is lit - and the block that carries a
  * torch's bit carries a candle's just as well. What it gives up is the count: one candle on a slab,
  * never four.
+ *
+ * <p>Each piece is written once against what is carried, its bit and a way to write the bit back,
+ * so the same component behaves the same whatever block carries it: this mod's mixed slab, or
+ * another mod's half slab carrying a topper ({@link MixedSlabsApi#carried}). A mixed slab writes
+ * its bit into its own state; the scheduled ticks go to whatever block stands there.
  */
 public final class MixedSignal {
 	private MixedSignal() {}
@@ -52,9 +58,12 @@ public final class MixedSignal {
 		if (!(mixed.getBlock() instanceof MixedSlabBlock block)) return null;
 		if (!mixed.hasProperty(MixedSlabBlock.POWERED)) return null;
 
-		BlockState component = SlabPalette.block(mixed.getValue(block.topProperty()))
-			.defaultBlockState();
-		boolean on = mixed.getValue(MixedSlabBlock.POWERED);
+		return carried(SlabPalette.block(mixed.getValue(block.topProperty())), mixed.getValue(MixedSlabBlock.POWERED));
+	}
+
+	/** A component as something carries it: standing on a slab, with its one bit. */
+	public static BlockState carried(Block carried, boolean on) {
+		BlockState component = carried.defaultBlockState();
 
 		// The one bit, spelled however this component spells it.
 		if (component.hasProperty(BlockStateProperties.POWERED)) {
@@ -99,13 +108,19 @@ public final class MixedSignal {
 	 */
 	public static boolean light(BlockState mixed, Level level, BlockPos pos, Player player,
 			net.minecraft.world.item.ItemStack held, net.minecraft.world.InteractionHand hand) {
-		if (!isCandle(mixed) || mixed.getValue(MixedSlabBlock.POWERED)) return false;
+		BlockState component = componentOf(mixed);
+		return component != null && light(component.getBlock(), mixed.getValue(MixedSlabBlock.POWERED), level, pos, player, held, hand, writer(mixed, level, pos));
+	}
+
+	static boolean light(Block carried, boolean on, Level level, BlockPos pos, Player player,
+			net.minecraft.world.item.ItemStack held, net.minecraft.world.InteractionHand hand, Consumer<Boolean> set) {
+		if (!(carried instanceof CandleBlock) || on) return false;
 
 		boolean steel = held.getItem() instanceof net.minecraft.world.item.FlintAndSteelItem;
 		boolean charge = held.getItem() instanceof net.minecraft.world.item.FireChargeItem;
 		if (!steel && !charge) return false;
 
-		level.setBlock(pos, mixed.setValue(MixedSlabBlock.POWERED, true), Block.UPDATE_ALL);
+		set.accept(true);
 		level.playSound(null, pos,
 			steel ? net.minecraft.sounds.SoundEvents.FLINTANDSTEEL_USE
 				: net.minecraft.sounds.SoundEvents.FIRECHARGE_USE,
@@ -130,10 +145,15 @@ public final class MixedSignal {
 	 * sits a little above the middle of the block rather than where a candle on the floor keeps it.
 	 */
 	public static boolean snuff(BlockState mixed, Level level, BlockPos pos, Player player) {
-		if (!isCandle(mixed) || !mixed.getValue(MixedSlabBlock.POWERED)) return false;
+		BlockState component = componentOf(mixed);
+		return component != null && snuff(component.getBlock(), mixed.getValue(MixedSlabBlock.POWERED), level, pos, player, writer(mixed, level, pos));
+	}
+
+	static boolean snuff(Block carried, boolean on, Level level, BlockPos pos, Player player, Consumer<Boolean> set) {
+		if (!(carried instanceof CandleBlock) || !on) return false;
 		if (player != null && !player.getMainHandItem().isEmpty()) return false;
 
-		level.setBlock(pos, mixed.setValue(MixedSlabBlock.POWERED, false), Block.UPDATE_ALL);
+		set.accept(false);
 		level.playSound(null, pos, net.minecraft.sounds.SoundEvents.CANDLE_EXTINGUISH,
 			net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.0F);
 		if (level instanceof ServerLevel server) {
@@ -160,17 +180,17 @@ public final class MixedSignal {
 	 */
 	public static boolean flip(BlockState mixed, Level level, BlockPos pos, Player player) {
 		BlockState component = componentOf(mixed);
-		if (component == null) return false;
+		return component != null && flip(component.getBlock(), mixed.getValue(MixedSlabBlock.POWERED), level, pos, player, writer(mixed, level, pos));
+	}
 
-		Block carried = component.getBlock();
+	static boolean flip(Block carried, boolean on, Level level, BlockPos pos, Player player, Consumer<Boolean> set) {
 		boolean lever = carried instanceof LeverBlock;
 		if (!lever && !(carried instanceof ButtonBlock)) return false;
 
-		boolean on = mixed.getValue(MixedSlabBlock.POWERED);
 		if (!lever && on) return true;   // a pressed button ignores being pressed again
 
 		boolean now = lever != on;       // a lever toggles; a button only ever goes on
-		level.setBlock(pos, mixed.setValue(MixedSlabBlock.POWERED, now), Block.UPDATE_ALL);
+		set.accept(now);
 		announce(level, pos);
 
 		level.playSound(player, pos,
@@ -179,7 +199,7 @@ public final class MixedSignal {
 			net.minecraft.sounds.SoundSource.BLOCKS, 0.3F, now ? 0.6F : 0.5F);
 
 		if (!lever && level instanceof ServerLevel server) {
-			server.scheduleTick(pos, mixed.getBlock(), pressDuration(carried));
+			server.scheduleTick(pos, level.getBlockState(pos).getBlock(), pressDuration(carried));
 		}
 		return true;
 	}
@@ -198,21 +218,21 @@ public final class MixedSignal {
 	 */
 	public static void tick(BlockState mixed, ServerLevel level, BlockPos pos) {
 		BlockState component = componentOf(mixed);
-		if (component == null) return;
+		if (component != null) tick(component.getBlock(), mixed.getValue(MixedSlabBlock.POWERED), level, pos, writer(mixed, level, pos));
+	}
 
-		boolean on = mixed.getValue(MixedSlabBlock.POWERED);
-
-		if (component.getBlock() instanceof RedstoneTorchBlock) {
+	static void tick(Block carried, boolean on, ServerLevel level, BlockPos pos, Consumer<Boolean> set) {
+		if (carried instanceof RedstoneTorchBlock) {
 			boolean shouldBurn = !level.hasNeighborSignal(pos);
 			if (shouldBurn != on) {
-				level.setBlock(pos, mixed.setValue(MixedSlabBlock.POWERED, shouldBurn), Block.UPDATE_ALL);
+				set.accept(shouldBurn);
 				announce(level, pos);
 			}
 			return;
 		}
 
-		if (on && component.getBlock() instanceof ButtonBlock) {
-			level.setBlock(pos, mixed.setValue(MixedSlabBlock.POWERED, false), Block.UPDATE_ALL);
+		if (on && carried instanceof ButtonBlock) {
+			set.accept(false);
 			announce(level, pos);
 			level.playSound(null, pos, net.minecraft.sounds.SoundEvents.STONE_BUTTON_CLICK_OFF,
 				net.minecraft.sounds.SoundSource.BLOCKS, 0.3F, 0.5F);
@@ -228,11 +248,12 @@ public final class MixedSignal {
 	 */
 	public static void pressureChanged(BlockState mixed, ServerLevel level, BlockPos pos) {
 		BlockState component = componentOf(mixed);
-		if (component == null) return;
+		if (component != null) pressureChanged(component.getBlock(), mixed.getValue(MixedSlabBlock.POWERED), level, pos, writer(mixed, level, pos));
+	}
 
-		boolean plate = component.getBlock() instanceof BasePressurePlateBlock;
-		boolean playersOnly = mixed.getBlock() instanceof MixedSlabBlock block
-			&& SlabPalette.noticesPlayersOnly(mixed.getValue(block.topProperty()));
+	static void pressureChanged(Block carried, boolean on, ServerLevel level, BlockPos pos, Consumer<Boolean> set) {
+		boolean plate = carried instanceof BasePressurePlateBlock;
+		boolean playersOnly = SlabPalette.noticesPlayersOnly(SlabPalette.indexOf(carried));
 		if (!plate && !playersOnly) return;
 
 		// The plate is the top half, so what counts as standing on it is the space just above.
@@ -242,11 +263,16 @@ public final class MixedSignal {
 			!entity.isIgnoringBlockTriggers()
 				&& (!playersOnly || entity instanceof Player)).isEmpty();
 
-		if (pressed != mixed.getValue(MixedSlabBlock.POWERED)) {
-			level.setBlock(pos, mixed.setValue(MixedSlabBlock.POWERED, pressed), Block.UPDATE_ALL);
+		if (pressed != on) {
+			set.accept(pressed);
 			announce(level, pos);
 		}
-		if (pressed) level.scheduleTick(pos, mixed.getBlock(), 10);
+		if (pressed) level.scheduleTick(pos, level.getBlockState(pos).getBlock(), 10);
+	}
+
+	/** How a mixed slab writes its one bit: into its own state. */
+	private static Consumer<Boolean> writer(BlockState mixed, Level level, BlockPos pos) {
+		return on -> level.setBlock(pos, mixed.setValue(MixedSlabBlock.POWERED, on), Block.UPDATE_ALL);
 	}
 
 	/** Tell the neighbours, and the block below, that something changed. */
