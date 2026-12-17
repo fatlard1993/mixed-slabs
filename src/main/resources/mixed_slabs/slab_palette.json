@@ -106,6 +106,8 @@
     "minecraft:white_wool_slab",
     "minecraft:yellow_concrete_slab",
     "minecraft:yellow_wool_slab",
+    "conductive_copper:gold_slab",
+    "conductive_copper:iron_slab",
     "dirt-slab-justfatlard:coarse_dirt_slab",
     "dirt-slab-justfatlard:dirt_slab",
     "dirt-slab-justfatlard:grass_path_slab",

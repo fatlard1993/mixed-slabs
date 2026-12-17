@@ -12,7 +12,7 @@ Place a slab onto the empty half of a different slab. Where vanilla would put th
 
 Which half the new slab fills is decided the way vanilla decides it: clicking the top face fills the top of a bottom slab, the bottom face fills the bottom of a top slab, and a side click goes by whether it landed above or below the middle. Sneak to place the slab in the next space along instead.
 
-Any vanilla slab mixes, and so do the terrain slabs from [dirt-slab](https://github.com/fatlard1993/dirt-slab) and the post slabs from [fence-posts](https://github.com/fatlard1993/fence-posts) when those are installed. A post slab leaves room around it, and water can fill that.
+Any vanilla slab mixes, and so do the terrain slabs from [dirt-slab](https://github.com/fatlard1993/dirt-slab), the post slabs from [fence-posts](https://github.com/fatlard1993/fence-posts), and the gold and iron slabs from [conductive-copper](https://github.com/fatlard1993/conductive-copper) when those are installed. A post slab leaves room around it, and water can fill that.
 
 ## Breaking one
 

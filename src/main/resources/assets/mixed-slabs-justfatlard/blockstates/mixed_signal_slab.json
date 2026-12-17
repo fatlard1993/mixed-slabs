@@ -850,6 +850,22 @@
     },
     {
       "when": {
+        "bottom_slab": "gold_slab"
+      },
+      "apply": {
+        "model": "conductive_copper:block/gold_slab"
+      }
+    },
+    {
+      "when": {
+        "bottom_slab": "iron_slab"
+      },
+      "apply": {
+        "model": "conductive_copper:block/iron_slab"
+      }
+    },
+    {
+      "when": {
         "bottom_slab": "coarse_dirt_slab"
       },
       "apply": {
