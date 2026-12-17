@@ -21,6 +21,12 @@ public final class FloorsMix implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		// The boards are Wood Floor's: its own test client loads it, a shared client may not, and
+		// a throw here would keep every test after this one from running.
+		if (!net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("wood-floor-justfatlard")) {
+			System.out.println("[mixed-slabs test] FloorsMix: Wood Floor is not loaded, so no board was tried");
+			return;
+		}
 		// No world needed: the palette and the pairing table are built when the mod loads, so the
 		// question can be asked of them directly.
 		context.runOnClient(client -> {
