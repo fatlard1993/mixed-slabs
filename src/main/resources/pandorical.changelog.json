@@ -4,6 +4,13 @@
   ],
   "group": "Building",
   "versions": {
+    "1.1.0": [
+      "What stands on a slab here stands on a Minicraft miniature slab too, a torch, a carpet, a lever, a plate, a candle, and works there as it does on a mixed slab.",
+      "A pressure plate or player detector on a slab comes back up once nothing stands on it, where it stayed down for good.",
+      "An explosion takes a mixed slab's stone half with it, as it takes a stone slab, where only a pickaxe could get it back.",
+      "A slab is not put into the half a player or a mob stands in, and adventure mode cannot mix slabs, as vanilla places neither.",
+      "A click works a lever or a button on a slab, and a pressed button stays pressed as long as a button does."
+    ],
     "1.0.15": [
       "A mixed slab sounds of its top half to the player on it too, oak or wool or glass, where with Pandorical it always sounded of stone."
     ],
