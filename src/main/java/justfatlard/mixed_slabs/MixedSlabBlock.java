@@ -326,8 +326,9 @@ public class MixedSlabBlock extends Block implements net.minecraft.world.level.b
 	protected net.minecraft.world.InteractionResult useItemOn(ItemStack held, BlockState state,
 			net.minecraft.world.level.Level level, BlockPos pos, Player player,
 			net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+		// Anything else goes on to useWithoutItem, as from any block: vanilla asks it only on this answer.
 		if (!signal || !MixedSignal.light(state, level, pos, player, held, hand)) {
-			return net.minecraft.world.InteractionResult.PASS;
+			return net.minecraft.world.InteractionResult.TRY_WITH_EMPTY_HAND;
 		}
 		return net.minecraft.world.InteractionResult.SUCCESS;
 	}
@@ -357,7 +358,11 @@ public class MixedSlabBlock extends Block implements net.minecraft.world.level.b
 	protected void neighborChanged(BlockState state, net.minecraft.world.level.Level level,
 			BlockPos pos, Block source, net.minecraft.world.level.redstone.Orientation orientation,
 			boolean moving) {
-		if (signal && level instanceof net.minecraft.server.level.ServerLevel server) {
+		// Only a torch: one tick is kept per block, so a tick for anything else would take the place
+		// of a pressed button's own and let it go two ticks after it was pressed.
+		if (signal && level instanceof net.minecraft.server.level.ServerLevel server
+				&& MixedSignal.componentOf(state) instanceof BlockState carried
+				&& carried.getBlock() instanceof net.minecraft.world.level.block.RedstoneTorchBlock) {
 			server.scheduleTick(pos, this, 2);
 		}
 	}

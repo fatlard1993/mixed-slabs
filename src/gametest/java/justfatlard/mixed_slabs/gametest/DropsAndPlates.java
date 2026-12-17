@@ -28,7 +28,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * A stone half asks a player breaking it for a pickaxe, as a stone slab does, and asks nothing of
  * an explosion, which takes a stone slab with it. A plate on a slab goes down under a pig and
- * comes back up once the pig has gone. No half goes into a pig standing where it would go. Hitting
+ * comes back up once the pig has gone, and a button stays pressed for its press. No half goes into a pig standing where it would go. Hitting
  * the top half knocks a torch off and leaves the slab.
  */
 public final class DropsAndPlates implements FabricClientGameTest {
@@ -81,6 +81,29 @@ public final class DropsAndPlates implements FabricClientGameTest {
 				if (!level.getBlockState(penned).is(Blocks.STONE_SLAB)) wrong.add("an oak slab went into the top half with a pig standing in it");
 				pig.discard();
 			});
+
+			// A button on a slab, pressed, stays pressed for its press and then lets go, as a button does.
+			BlockPos button = mixed.offset(-2, 0, 0);
+			String[] clicked = new String[1];
+			session.onServer(server -> {
+				ServerLevel level = server.overworld();
+				ServerPlayer player = session.player();
+				place(level, player, button, Blocks.STONE_SLAB, new ItemStack(Items.STONE_BUTTON));
+				player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+				var result = player.gameMode.useItemOn(player, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND,
+					new BlockHitResult(new Vec3(button.getX() + 0.5, button.getY() + 0.75, button.getZ() + 1.0), Direction.SOUTH, button, false));
+				clicked[0] = result + " as " + player.gameMode.getGameModeForPlayer() + ", then " + level.getBlockState(button);
+			});
+			context.waitTicks(5);
+			String[] pressed = new String[1];
+			session.onServer(server -> {
+				signal[0] = server.overworld().getBestNeighborSignal(button.east());
+				pressed[0] = server.overworld().getBlockState(button).toString();
+			});
+			if (signal[0] == 0) wrong.add("a button on a slab, pressed, had let go five ticks later: " + pressed[0] + "; the click answered " + clicked[0]);
+			context.waitTicks(30);
+			session.onServer(server -> signal[0] = server.overworld().getBestNeighborSignal(button.east()));
+			if (signal[0] != 0) wrong.add("a button on a slab was still pressed thirty-five ticks after it was pressed");
 
 			// Hitting the top half knocks the torch off and leaves the slab.
 			BlockPos knocked = mixed.offset(-1, 0, -2);

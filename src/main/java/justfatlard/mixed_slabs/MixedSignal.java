@@ -189,7 +189,7 @@ public final class MixedSignal {
 
 		if (!lever && on) return true;   // a pressed button ignores being pressed again
 
-		boolean now = lever != on;       // a lever toggles; a button only ever goes on
+		boolean now = lever ? !on : true; // a lever toggles; a button only ever goes on
 		set.accept(now);
 		announce(level, pos);
 
