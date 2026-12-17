@@ -37,7 +37,7 @@ public final class MixedSlabPlacement {
 
 		// Sneaking is how you tell the game to ignore a block and use what is in your hand. A slab
 		// against a slab is no exception.
-		if (player.isSecondaryUseActive()) return InteractionResult.PASS;
+		if (player.isSecondaryUseActive() || !player.mayBuild()) return InteractionResult.PASS;
 
 		BlockPos pos = hit.getBlockPos();
 		BlockState existing = level.getBlockState(pos);
@@ -68,6 +68,8 @@ public final class MixedSlabPlacement {
 
 		BlockState mixed = Main.stateFor(SlabPalette.indexOf(bottom), SlabPalette.indexOf(top));
 		if (mixed == null) return InteractionResult.PASS;
+		// Not into a player or a mob standing in the empty half, as vanilla places no block there.
+		if (!level.isUnobstructed(mixed, pos, net.minecraft.world.phys.shapes.CollisionContext.empty())) return InteractionResult.FAIL;
 
 		// Water the pair leaves room for comes back around it - around a fence post, above a board.
 		// Asked of the state rather than of the block, because whether there is room at all depends
