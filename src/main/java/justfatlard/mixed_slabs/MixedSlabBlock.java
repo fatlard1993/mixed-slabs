@@ -402,21 +402,24 @@ public class MixedSlabBlock extends Block implements net.minecraft.world.level.b
 	 * of a pickaxe either - so each half is asked the question vanilla would have asked it. The
 	 * loot table is the rest of that question: a grass slab gives a dirt slab back unless the tool
 	 * has silk touch, and handing over the grass slab itself made a mixed slab the way round it.
+	 *
+	 * <p>The tool is asked only of a player, as vanilla asks it only in a player's breaking: an
+	 * explosion, or a wither, takes a stone slab with it, and so takes a stone half.
 	 */
 	@Override
 	protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
-		ItemStack tool = params.getOptionalParameter(LootContextParams.TOOL) instanceof ItemStack held
-			? held
+		ItemStack playersTool = !(params.getOptionalParameter(LootContextParams.THIS_ENTITY) instanceof net.minecraft.world.entity.player.Player) ? null
+			: params.getOptionalParameter(LootContextParams.TOOL) instanceof ItemStack held ? held
 			: ItemStack.EMPTY;
 
 		List<ItemStack> drops = new ArrayList<>(2);
-		addHalf(drops, halfState(state, bottom), tool, params);
-		addHalf(drops, halfState(state, top), tool, params);
+		addHalf(drops, halfState(state, bottom), playersTool, params);
+		addHalf(drops, halfState(state, top), playersTool, params);
 		return drops;
 	}
 
-	private static void addHalf(List<ItemStack> drops, BlockState half, ItemStack tool, LootParams.Builder params) {
-		if (half.requiresCorrectToolForDrops() && !tool.isCorrectToolForDrops(half)) return;
+	private static void addHalf(List<ItemStack> drops, BlockState half, ItemStack playersTool, LootParams.Builder params) {
+		if (playersTool != null && half.requiresCorrectToolForDrops() && !playersTool.isCorrectToolForDrops(half)) return;
 
 		// The same parameters, with this half as the block being broken.
 		drops.addAll(half.getDrops(params));
