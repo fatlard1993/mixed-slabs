@@ -231,6 +231,11 @@ public final class MixedSignal {
 			return;
 		}
 
+		if (on && (carried instanceof BasePressurePlateBlock || SlabPalette.noticesPlayersOnly(SlabPalette.indexOf(carried)))) {
+			pressureChanged(carried, on, level, pos, set);
+			return;
+		}
+
 		if (on && carried instanceof ButtonBlock) {
 			set.accept(false);
 			announce(level, pos);
