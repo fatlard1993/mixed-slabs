@@ -4,8 +4,6 @@
 
 Two different slabs in one block space: place any slab onto any other slab's empty half and they share the block.
 
-## Screenshots
-
 ![Six blocks, each holding two different slabs: oak over stone, quartz over deepslate, bamboo over mud brick](mixed-slabs.png)
 
 ## Placing a mixed slab
@@ -56,7 +54,7 @@ Repeaters, comparators, weighted pressure plates and redstone dust cannot go on 
 
 ### Pandorical
 
-Mixed Slabs goes on the server only, and **Pandorical is required there and on every player's client**: the mixed slabs are new blocks, and a client without Pandorical has no entry for them. Pandorical also tints a grass half with the biome's grass colour.
+Mixed Slabs goes on the server only, beside [Fabric API](https://modrinth.com/mod/fabric-api), and **[Pandorical](https://github.com/fatlard1993/pandorical) is required there and on every player's client**: the mixed slabs are new blocks, and a client without Pandorical has no entry for them. Pandorical also tints a grass half with the biome's grass colour.
 
 ### Development
 
