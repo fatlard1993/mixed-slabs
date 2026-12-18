@@ -1,6 +1,6 @@
 # Mixed Slabs
 
-<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/mixed-slabs"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/mixed-slabs"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Get it on ender index"></a>
 
 Two different slabs in one block space: place any slab onto any other slab's empty half and they share the block.
 
