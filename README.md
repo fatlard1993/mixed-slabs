@@ -4,7 +4,7 @@
 
 Two different slabs in one block space: place any slab onto any other slab's empty half and they share the block.
 
-![Six blocks, each holding two different slabs: oak over stone, quartz over deepslate, bamboo over mud brick](mixed-slabs.png)
+![Six blocks, each holding two different slabs: stone over oak, quartz over deepslate brick, bamboo over mud brick](screenshots/mixed-slabs.jpg)
 
 ## Placing a mixed slab
 
