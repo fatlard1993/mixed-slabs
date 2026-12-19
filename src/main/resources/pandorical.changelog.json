@@ -4,6 +4,9 @@
   ],
   "group": "Building",
   "versions": {
+    "1.1.1": [
+      "The readme shows the mod at work in pictures that each earn their place, cropped to their subject and no heavier than a readme needs."
+    ],
     "1.1.0": [
       "What stands on a slab here stands on a Minicraft miniature slab too, a torch, a carpet, a lever, a plate, a candle, and works there as it does on a mixed slab.",
       "A pressure plate or player detector on a slab comes back up once nothing stands on it, where it stayed down for good.",
