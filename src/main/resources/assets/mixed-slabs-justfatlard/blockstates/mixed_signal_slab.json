@@ -1338,6 +1338,14 @@
     },
     {
       "when": {
+        "bottom_slab": "snow_path_slab"
+      },
+      "apply": {
+        "model": "snow-path-justfatlard:block/snow_path_slab"
+      }
+    },
+    {
+      "when": {
         "top_slab": "stone_pressure_plate",
         "powered": "false"
       },

@@ -1338,6 +1338,14 @@
     },
     {
       "when": {
+        "bottom_slab": "snow_path_slab"
+      },
+      "apply": {
+        "model": "snow-path-justfatlard:block/snow_path_slab"
+      }
+    },
+    {
+      "when": {
         "bottom_slab": "acacia_floor"
       },
       "apply": {
@@ -2814,6 +2822,14 @@
       },
       "apply": {
         "model": "fence-posts:block/warped_fence_post_slab_top"
+      }
+    },
+    {
+      "when": {
+        "top_slab": "snow_path_slab"
+      },
+      "apply": {
+        "model": "snow-path-justfatlard:block/snow_path_slab_top"
       }
     }
   ]

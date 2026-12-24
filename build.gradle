@@ -99,6 +99,9 @@ tasks.matching { it.name == "runClientGameTest" }.configureEach {
 	// Silent: OpenAL's null device, the same as gametest.gradle gives the rest of the suite.
 	environment("ALSOFT_DRIVERS", "null")
 	systemProperty("pandorical.pictures", project.hasProperty("pictures"))
+	systemProperty("pandorical.test.level", project.findProperty("test.level") ?: "smoke")
+	// A folder of other mods' jars to load too, for the tests of slabs that are theirs.
+	if (project.hasProperty("test.addMods")) systemProperty("fabric.addMods", project.property("test.addMods"))
 	// Full size only for pictures: software rendering draws the small default window far faster.
 	if (project.hasProperty("pictures")) args("--width", "1920", "--height", "1080")
 }
