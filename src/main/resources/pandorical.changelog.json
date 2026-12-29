@@ -4,6 +4,9 @@
   ],
   "group": "Building",
   "versions": {
+    "1.1.4": [
+      "Torches, candles and anything redstone standing on a slab stay dry: a bucket pours beside them, and water runs round them."
+    ],
     "1.1.3": [
       "Snow Path's slab mixes with the rest, and snow does not settle on a mixed slab with it on top."
     ],
