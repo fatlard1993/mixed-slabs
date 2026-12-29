@@ -14,7 +14,8 @@
 			"justfatlard.mixed_slabs.gametest.IceAndCalciteMix",
 			"justfatlard.mixed_slabs.gametest.SnowPathMixes",
 			"justfatlard.mixed_slabs.gametest.StandInsSoundAlike",
-			"justfatlard.mixed_slabs.gametest.DropsAndPlates"
+			"justfatlard.mixed_slabs.gametest.DropsAndPlates",
+			"justfatlard.mixed_slabs.gametest.BucketsOnTorches"
 		]
 	},
 	"depends": {

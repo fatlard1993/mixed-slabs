@@ -72,14 +72,7 @@ public final class MixedSlabPlacement {
 		if (!level.isUnobstructed(mixed, pos, net.minecraft.world.phys.shapes.CollisionContext.empty())) return InteractionResult.FAIL;
 
 		// Water the pair leaves room for comes back around it - around a fence post, above a board.
-		// Asked of the state rather than of the block, because whether there is room at all depends
-		// on the two halves and not on which of the four blocks happens to hold them.
-		// Not for a torch: water destroys one, so a waterlogged torch is a state that should never
-		// exist rather than one nobody happens to make.
-		boolean drowns = SlabPalette.drowns(SlabPalette.indexOf(top));
-
-		if (!drowns && mixed.getBlock() instanceof MixedSlabBlock block
-				&& block.isWaterloggable() && block.leavesRoomForWater(mixed)) {
+		if (mixed.getBlock() instanceof MixedSlabBlock block && block.holdsWater(mixed)) {
 			boolean inWater = level.getFluidState(pos).getType() == net.minecraft.world.level.material.Fluids.WATER
 				|| existing.getFluidState().getType() == net.minecraft.world.level.material.Fluids.WATER;
 			mixed = mixed.setValue(MixedSlabBlock.WATERLOGGED, inWater);

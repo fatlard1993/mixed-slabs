@@ -20,6 +20,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.Nullable;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
@@ -87,6 +88,16 @@ public class MixedSlabBlock extends Block implements net.minecraft.world.level.b
 	}
 
 	/**
+	 * Whether water may be put in with this pair. Asked of the state rather than of the block, because
+	 * whether there is room at all depends on the two halves and not on which of the four blocks
+	 * happens to hold them. Never with a torch: water destroys one, so a waterlogged torch is a state
+	 * that should never exist.
+	 */
+	public boolean holdsWater(BlockState state) {
+		return waterloggable && leavesRoomForWater(state) && !SlabPalette.drowns(state.getValue(top));
+	}
+
+	/**
 	 * Whether the upper half rests on the lower rather than sitting at the ceiling.
 	 *
 	 * <p>True for the topper variant. A board is two pixels, not eight, so drawing it where a top
@@ -135,8 +146,6 @@ public class MixedSlabBlock extends Block implements net.minecraft.world.level.b
 		if (signal) base = base.setValue(POWERED, false);
 		registerDefaultState(base);
 	}
-
-	public boolean isWaterloggable() { return waterloggable; }
 
 	public SlabHalfProperty bottomProperty() { return bottom; }
 
@@ -240,6 +249,28 @@ public class MixedSlabBlock extends Block implements net.minecraft.world.level.b
 		if (!snapTop) return halfShape(index, SlabType.TOP);
 
 		return halfShape(index, SlabType.BOTTOM).move(0.0, 0.5, 0.0);
+	}
+
+	// A bucket, and water running up against it, ask any block that can hold water. The redstone
+	// variant has no waterlogged to answer with, so it neither takes water nor gives any; a flooded
+	// torch from before this was refused still gives its water up.
+
+	@Override
+	public boolean canPlaceLiquid(net.minecraft.world.entity.@Nullable LivingEntity user, BlockGetter level, BlockPos pos,
+			BlockState state, net.minecraft.world.level.material.FluidState fluid) {
+		return holdsWater(state) && net.minecraft.world.level.block.SimpleWaterloggedBlock.super.canPlaceLiquid(user, level, pos, state, fluid);
+	}
+
+	@Override
+	public boolean placeLiquid(net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockState state,
+			net.minecraft.world.level.material.FluidState fluid) {
+		return holdsWater(state) && net.minecraft.world.level.block.SimpleWaterloggedBlock.super.placeLiquid(level, pos, state, fluid);
+	}
+
+	@Override
+	public ItemStack pickupBlock(net.minecraft.world.entity.@Nullable LivingEntity user, net.minecraft.world.level.LevelAccessor level,
+			BlockPos pos, BlockState state) {
+		return waterloggable ? net.minecraft.world.level.block.SimpleWaterloggedBlock.super.pickupBlock(user, level, pos, state) : ItemStack.EMPTY;
 	}
 
 	@Override
