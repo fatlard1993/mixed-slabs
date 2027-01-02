@@ -4,6 +4,9 @@
   ],
   "group": "Building",
   "versions": {
+    "1.1.5": [
+      "The slab under a torch or a lit candle is shaded like the slabs beside it."
+    ],
     "1.1.4": [
       "Torches, candles and anything redstone standing on a slab stay dry: a bucket pours beside them, and water runs round them."
     ],
