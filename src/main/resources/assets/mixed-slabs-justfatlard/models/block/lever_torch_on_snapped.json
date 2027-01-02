@@ -1,4 +1,5 @@
 {
+  "ambientocclusion": false,
   "textures": {
     "torch": "minecraft:block/torch",
     "particle": "minecraft:block/torch"

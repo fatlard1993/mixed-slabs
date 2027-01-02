@@ -1,4 +1,5 @@
 {
+  "ambientocclusion": false,
   "textures": {
     "particle": "#torch",
     "torch": "minecraft:block/soul_torch"

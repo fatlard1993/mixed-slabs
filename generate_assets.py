@@ -242,6 +242,7 @@ def resolve_model(jar, model_id, roots=None):
     walked rather than assumed to be one deep.
     """
     textures = {}
+    shaded = None
     seen = set()
 
     while model_id and model_id not in seen:
@@ -255,8 +256,14 @@ def resolve_model(jar, model_id, roots=None):
         merged.update(textures)
         textures = merged
 
+        # A torch says it takes no smooth shading, which has to come along: on a slab it is one block
+        # with something that does.
+        if shaded is None:
+            shaded = model.get("ambientocclusion")
+
         if "elements" in model:
-            return {"textures": textures, "elements": copy.deepcopy(model["elements"])}
+            flat = {} if shaded is not False else {"ambientocclusion": False}
+            return flat | {"textures": textures, "elements": copy.deepcopy(model["elements"])}
         model_id = model.get("parent")
     return None
 
@@ -365,10 +372,12 @@ def main():
     ASSETS.mkdir(parents=True, exist_ok=True)
     (ASSETS / "models/block").mkdir(parents=True, exist_ok=True)
 
-    def lift(model_id, out_name):
+    def lift(model_id, out_name, glows=False):
         resolved = resolve_model(jar, model_id, roots)
         if resolved is None:
             return False
+        if glows:
+            resolved = {"ambientocclusion": False} | resolved
         (ASSETS / "models/block" / f"{out_name}.json").write_text(
             json.dumps(lifted(resolved), indent=2) + "\n")
         return True
@@ -407,7 +416,7 @@ def main():
         if off is None or on is None:
             print(f"  ! {namespace}:{name}: no floor on/off pair, skipped")
             continue
-        if not lift(off, f"{name}_snapped") or not lift(on, f"{name}_on_snapped"):
+        if not lift(off, f"{name}_snapped") or not lift(on, f"{name}_on_snapped", name.endswith("candle")):
             print(f"  ! {namespace}:{name}: could not resolve geometry, skipped")
             continue
 

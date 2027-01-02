@@ -1,4 +1,5 @@
 {
+  "ambientocclusion": false,
   "textures": {
     "all": "minecraft:block/red_candle_lit",
     "particle": "minecraft:block/red_candle_lit"
